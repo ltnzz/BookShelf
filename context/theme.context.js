@@ -1,59 +1,69 @@
-import { createContext, useState, useEffect, useMemo, use } from "react";
+import { createContext, useState, useEffect, useMemo } from "react";
 import { useColorScheme } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const ThemeContext = createContext();
+const darkColors = {
+    background: "#121212",
+    text: "#F5F5F5",
 
-export const darkColors = {
-    tabActive: "#F5F5F5",
-    tabInactive: "#f5f5f59c",
+    card: "#1E1E1E",
+
+    tabActive: "#FFFFFF",
+    tabInactive: "#ffffff80",
     tabBlur: "dark",
 };
+const lightColors = {
+    background: "#FFCEE3",
+    text: "#2C3947",
 
-export const lightColors = {
-    tabActive: "#F5F5F5",
-    tabInactive: "#f5f5f59c",
+    card: "#FFFFFF",
+
+    tabActive: "#FFFFFF",
+    tabInactive: "#ffffff99",
     tabBlur: "light",
 };
 
 export const ThemeProvider = ({ children }) => {
-    const systemColorScheme = useColorScheme();
+    const system = useColorScheme();
     const [isDarkMode, setIsDarkMode] = useState(false);
-
     useEffect(() => {
         const loadTheme = async () => {
-            const savedTheme = await AsyncStorage.getItem("theme");
-            setIsDarkMode(
-                savedTheme !== null
-                    ? savedTheme === "dark"
-                    : systemColorScheme === "dark"
-            );
-        };
-        loadTheme();
-    }, [systemColorScheme]);
+            try {
+                const saved = await AsyncStorage.getItem("theme");
 
+                if (saved !== null) {
+                    setIsDarkMode(saved === "dark");
+                } else {
+                    setIsDarkMode(system === "dark");
+                }
+            } catch (e) {
+                setIsDarkMode(false);
+            }
+        };
+
+        loadTheme();
+    }, [system]);
     const toggleTheme = async () => {
         setIsDarkMode((prev) => {
-            const newTheme = !prev;
-            AsyncStorage.setItem("theme", newTheme ? "dark" : "light");
-            return newTheme;
+            const next = !prev;
+            AsyncStorage.setItem("theme", next ? "dark" : "light");
+            return next;
         });
     };
-
     const colors = isDarkMode ? darkColors : lightColors;
 
-    const contextValue = useMemo(
+    const value = useMemo(
         () => ({
             isDarkMode,
             toggleTheme,
             colors,
         }),
-        [isDarkMode, colors]
+        [isDarkMode]
     );
 
     return (
-        <ThemeContext.Provider value={contextValue}>
-            {children}
-        </ThemeContext.Provider>
+        <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
     );
 };
+

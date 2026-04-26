@@ -10,7 +10,7 @@ import AboutScreen from "../screens/about.screen";
 const Tab = createBottomTabNavigator();
 
 export const TabNavigator = () => {
-    const { colors } = useContext(ThemeContext);
+    const { colors } = useTheme();
 
     return (
         <Tab.Navigator
@@ -49,7 +49,7 @@ export const TabNavigator = () => {
                 tabBarBackground: () => (
                     <BlurView
                         intensity={40}
-                        tint="dark"
+                        tint={colors.tabBlur}
                         style={{
                             flex: 1,
                             borderRadius: 30,
