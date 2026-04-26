@@ -1,12 +1,12 @@
 import { Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function HomeScreen() {
+export default function BrowseScreen() {
     return (
         <SafeAreaView>
             <View>
-                <Text>Home</Text>
+                <Text>Browse</Text>
             </View>
         </SafeAreaView>
-    )
+    );
 }

@@ -8,5 +8,5 @@ export default function AboutScreen() {
                 <Text>About</Text>
             </View>
         </SafeAreaView>
-    )
+    );
 }
