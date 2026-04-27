@@ -12,7 +12,6 @@ export default function Footer() {
                 { borderTopColor: isDarkMode ? "#2C2C2E" : "#E5E5EA" },
             ]}
         >
-            {/* Brand Logo & Name */}
             <View style={styles.brandContainer}>
                 <Feather
                     name="film"
@@ -25,7 +24,6 @@ export default function Footer() {
                 </Text>
             </View>
 
-            {/* Links */}
             <View style={styles.linksContainer}>
                 {["About Us", "Privacy Policy", "Terms of Service"].map(
                     (item, index) => (
@@ -39,7 +37,6 @@ export default function Footer() {
                 )}
             </View>
 
-            {/* Copyright */}
             <Text style={styles.copyrightText}>
                 © 2026 Moviedex. All rights reserved.
             </Text>
@@ -53,7 +50,6 @@ const styles = StyleSheet.create({
         paddingHorizontal: 20,
         alignItems: "center",
         borderTopWidth: 1,
-        marginBottom: 40
     },
     brandContainer: {
         flexDirection: "row",

@@ -29,9 +29,8 @@ const styles = StyleSheet.create({
     card: {
         width: "100%",
         borderRadius: 12,
-        overflow: "hidden", // Supaya gambar tetep ngikutin border radius card
+        overflow: "hidden",
         backgroundColor: "#E5E5EA",
-        // Efek bayangan halus
         elevation: 2,
         shadowColor: "#000",
         shadowOffset: { width: 0, height: 1 },

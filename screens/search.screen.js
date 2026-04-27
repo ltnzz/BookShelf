@@ -13,6 +13,13 @@ import { useTheme } from "../hooks/useTheme";
 import ShowCard from "../components/show.card";
 import { Feather } from "@expo/vector-icons";
 
+const colors = {
+    background: "#ffffff",
+    text: "#000000",
+    primary: "#007AFF",
+    card: "#F2F2F7",
+};
+
 export default function SearchScreen({ navigation }) {
     const [query, setQuery] = useState("");
     const [results, setResults] = useState([]);
@@ -20,7 +27,6 @@ export default function SearchScreen({ navigation }) {
     const [error, setError] = useState("");
 
     const handleSearch = async () => {
-        // VALIDASI MINIMAL 3 KARAKTER (Requirement C.1.4)
         if (query.trim().length < 3) {
             setError("Masukkan minimal 3 karakter untuk mencari.");
             setResults([]);
@@ -29,11 +35,10 @@ export default function SearchScreen({ navigation }) {
 
         setError("");
         setLoading(true);
-        Keyboard.dismiss(); // Tutup keyboard pas mulai cari
+        Keyboard.dismiss();
 
         try {
             const data = await searchShows(query);
-            // Transform data karena API TVMaze search balikin { score, show }
             const transformedData = data.map((item) => item.show);
             setResults(transformedData);
 
@@ -52,7 +57,6 @@ export default function SearchScreen({ navigation }) {
         <View
             style={[styles.container, { backgroundColor: colors.background }]}
         >
-            {/* SEARCH BAR SECTION */}
             <View style={styles.searchContainer}>
                 <View
                     style={[
@@ -73,7 +77,7 @@ export default function SearchScreen({ navigation }) {
                         value={query}
                         onChangeText={(text) => {
                             setQuery(text);
-                            if (text.length >= 3) setError(""); // Hilangkan error pas ngetik
+                            if (text.length >= 3) setError("");
                         }}
                         onSubmitEditing={handleSearch}
                         returnKeyType="search"
@@ -81,7 +85,6 @@ export default function SearchScreen({ navigation }) {
                 </View>
             </View>
 
-            {/* STATUS MESSAGES */}
             {error ? (
                 <View style={styles.center}>
                     <Text style={{ color: colors.text, opacity: 0.6 }}>
@@ -112,7 +115,6 @@ export default function SearchScreen({ navigation }) {
                             />
                         </View>
                     )}
-                    // PESAN KALO KOSONG
                     ListEmptyComponent={
                         !loading && !error && query === "" ? (
                             <View style={styles.center}>
@@ -134,20 +136,12 @@ export default function SearchScreen({ navigation }) {
     );
 }
 
-// Gunakan colors dari hook atau definisikan warna default jika hook belum lengkap
-const colors = {
-    background: "#ffffff",
-    text: "#000000",
-    primary: "#007AFF",
-    card: "#F2F2F7",
-};
-
 const styles = StyleSheet.create({
     container: {
         flex: 1,
     },
     searchContainer: {
-        paddingTop: 110, // Biar gak nabrak header transparan
+        paddingTop: 110,
         paddingHorizontal: 16,
         paddingBottom: 10,
     },
