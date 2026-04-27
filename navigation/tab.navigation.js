@@ -48,7 +48,7 @@ export const TabNavigator = () => {
 
                 tabBarBackground: () => (
                     <BlurView
-                        intensity={40}
+                        intensity={80}
                         tint={colors.tabBlur}
                         style={{
                             flex: 1,

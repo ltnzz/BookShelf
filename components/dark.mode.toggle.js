@@ -1,6 +1,6 @@
 import { Pressable } from "react-native";
 import { useTheme } from "../hooks/useTheme";
-import { Feather } from "@expo/vector-icons"; // Samain kayak header
+import { Feather } from "@expo/vector-icons";
 
 export default function ThemeToggleButton() {
     const { toggleTheme, isDarkMode, colors } = useTheme();
@@ -10,7 +10,7 @@ export default function ThemeToggleButton() {
             onPress={toggleTheme}
             style={{
                 padding: 6,
-                backgroundColor: isDarkMode ? "#2C2C2E" : "#F2F2F7", // Samain efek pill background-nya
+                backgroundColor: isDarkMode ? "#2C2C2E" : "#F2F2F7", 
                 borderRadius: 20,
             }}
         >

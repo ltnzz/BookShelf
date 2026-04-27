@@ -16,7 +16,6 @@ export const Header = ({ navigation, options, back }) => {
             styles.headerContainer, 
             { paddingTop: insets.top + 10 }
         ]}>
-            {/* Bagian Kiri: Back Button (opsional) & Profile */}
             <View style={styles.leftWrapper}>
                 {back && (
                     <TouchableOpacity 
@@ -27,11 +26,10 @@ export const Header = ({ navigation, options, back }) => {
                     </TouchableOpacity>
                 )}
                 
-                {/* Profile Icon sekarang di kiri */}
                 <TouchableOpacity 
                     style={[
                         styles.iconButton, 
-                        { backgroundColor: iconBgColor, marginLeft: back ? 0 : -6 } // Adjust margin kalau ga ada back button
+                        { backgroundColor: iconBgColor, marginLeft: back ? 0 : -6 }
                     ]}
                     onPress={() => console.log("Ke Halaman Profile")} 
                 >
@@ -39,12 +37,10 @@ export const Header = ({ navigation, options, back }) => {
                 </TouchableOpacity>
             </View>
 
-            {/* Bagian Tengah: Title */}
             {/* <Text style={[styles.title, { color: colors.text }]}>
                 {title}
             </Text> */}
 
-            {/* Bagian Kanan: Theme Toggle */}
             <View style={[styles.sideContainer, styles.rightAlign]}>
                 <View style={[styles.iconButton, { backgroundColor: iconBgColor, padding: 0 }]}>
                     <ThemeToggleButton />
@@ -75,7 +71,7 @@ const styles = StyleSheet.create({
         flex: 1,
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 12, // Jarak antara back button dan profile
+        gap: 12, 
     },
     rightAlign: { 
         alignItems: 'flex-end' 

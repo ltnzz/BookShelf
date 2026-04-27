@@ -4,22 +4,22 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 
 export const ThemeContext = createContext();
 const darkColors = {
-    background: "#121212",
-    text: "#F5F5F5",
-    card: "#1E1E1E",
-    border: "#333333", // Tambahin ini buat border tipis tadi
-    primary: "#FF8EBE", // Pink buat aksen di Dark Mode
+    background: "#0F090B",
+    text: "#FCE4EC",
+    card: "#1A0F13",
+    border: "#2D1621",
+    primary: "#FF8EBE",
     tabActive: "#FF8EBE",
-    tabInactive: "#ffffff80",
+    tabInactive: "#725A65",
     tabBlur: "dark",
 };
 
 const lightColors = {
-    background: "#FFF0F5", // Pink super soft (Lavender Blush) buat BG utama biar gak "ngejreng"
-    text: "#4A2C3A", // Teks cokelat gelap/plum biar masuk sama pinknya
-    card: "#FFFFFF", // Card tetep putih biar poster film stand out
-    border: "#FFD1E3", // Border pink soft
-    primary: "#FF4D94", // Pink cerah buat tombol/aksen
+    background: "#FFF0F5",
+    text: "#4A2C3A",
+    card: "#FFFFFF",
+    border: "#FFD1E3",
+    primary: "#FF4D94",
     tabActive: "#FF4D94",
     tabInactive: "#BDBDBD",
     tabBlur: "light",
