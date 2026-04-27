@@ -1,15 +1,12 @@
 import { createContext, useReducer, useContext } from "react";
 
-// 1. Initial State
 const initialState = {
     favorites: [],
 };
 
-// 2. Reducer
 const favoriteReducer = (state, action) => {
     switch (action.type) {
         case "ADD_FAVORITE":
-            // Cegah duplikat
             if (state.favorites.some((item) => item.id === action.payload.id)) {
                 return state;
             }
@@ -31,10 +28,8 @@ const favoriteReducer = (state, action) => {
     }
 };
 
-// 3. Create Context
 export const FavoriteContext = createContext();
 
-// 4. Provider Component
 export const FavoriteProvider = ({ children }) => {
     const [state, dispatch] = useReducer(favoriteReducer, initialState);
 

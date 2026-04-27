@@ -1,3 +1,4 @@
+import React from "react";
 import {
     View,
     Text,
@@ -6,61 +7,115 @@ import {
     TouchableOpacity,
     Image,
     Dimensions,
+    StatusBar,
 } from "react-native";
 import { useFavorite } from "../hooks/useFavorite";
 import { useTheme } from "../hooks/useTheme";
-import { Ionicons, Feather } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
+import { LinearGradient } from "expo-linear-gradient";
 
 const { width } = Dimensions.get("window");
-const cardWidth = (width - 48) / 2; // Menyesuaikan lebar layar untuk 2 kolom
+
+const GAP = 16;
+const PADDING_SCREEN = 20;
+const cardWidth = (width - PADDING_SCREEN * 2 - GAP) / 2;
 
 export default function FavoritesScreen({ navigation }) {
     const { favorites, removeFavorite } = useFavorite();
-    const { colors } = useTheme();
+    const { colors, isDarkMode } = useTheme();
 
     if (favorites.length === 0) {
         return (
             <View
                 style={[styles.center, { backgroundColor: colors.background }]}
             >
-                <Feather name="heart" size={50} color="gray" />
-                <Text style={{ color: "gray", marginTop: 10 }}>
-                    Belum ada film favorit.
+                <View
+                    style={[
+                        styles.iconCircle,
+                        { backgroundColor: colors.primary + "15" },
+                    ]}
+                >
+                    <Ionicons
+                        name="heart-dislike-outline"
+                        size={60}
+                        color={colors.primary}
+                    />
+                </View>
+                <Text style={[styles.emptyTitle, { color: colors.text }]}>
+                    Belum ada favorit
                 </Text>
+                <Text style={styles.emptySubtitle}>
+                    Film yang kamu simpan akan muncul di sini.
+                </Text>
+                <TouchableOpacity
+                    style={[
+                        styles.discoverBtn,
+                        { backgroundColor: colors.primary },
+                    ]}
+                    onPress={() => navigation.navigate("Home")}
+                >
+                    <Text style={styles.discoverBtnText}>Cari Film</Text>
+                </TouchableOpacity>
             </View>
         );
     }
 
     return (
         <View style={{ flex: 1, backgroundColor: colors.background }}>
+            <StatusBar
+                barStyle={isDarkMode ? "light-content" : "dark-content"}
+            />
+
             <FlatList
                 data={favorites}
                 keyExtractor={(item) => item.id.toString()}
                 numColumns={2}
+                showsVerticalScrollIndicator={false}
                 contentContainerStyle={styles.listContainer}
+                columnWrapperStyle={styles.columnWrapper} 
                 renderItem={({ item }) => (
                     <TouchableOpacity
-                        style={[
-                            styles.card,
-                            { backgroundColor: colors.card || "#1C1C1E" },
-                        ]}
+                        activeOpacity={0.9}
+                        style={styles.card}
                         onPress={() =>
                             navigation.navigate("Detail", { id: item.id })
                         }
                     >
-                        {/* Poster Section */}
                         <View style={styles.imageContainer}>
                             <Image
                                 source={{
                                     uri:
                                         item.image?.medium ||
-                                        "https://via.placeholder.com/150",
+                                        item.image?.original,
                                 }}
                                 style={styles.poster}
                             />
-                            {/* Love Button di Pojok Kanan Atas */}
+
+                            {/* Gradasi Lembut */}
+                            <LinearGradient
+                                colors={[
+                                    "rgba(0,0,0,0.4)",
+                                    "transparent",
+                                    "rgba(0,0,0,0.8)",
+                                ]}
+                                style={StyleSheet.absoluteFill}
+                            />
+
+                            {/* Rating Badge */}
+                            <View style={styles.ratingBadge}>
+                                <Ionicons
+                                    name="star"
+                                    size={10}
+                                    color="#F5C518"
+                                />
+                                <Text style={styles.ratingText}>
+                                    {item.rating?.average || "N/A"}
+                                </Text>
+                            </View>
+
+                            {/* Button Unfavorite */}
                             <TouchableOpacity
-                                style={styles.favoriteBadge}
+                                style={styles.removeBtn}
                                 onPress={() => removeFavorite(item.id)}
                             >
                                 <Ionicons
@@ -69,19 +124,14 @@ export default function FavoritesScreen({ navigation }) {
                                     color="#FF3B30"
                                 />
                             </TouchableOpacity>
-                        </View>
 
-                        {/* Info Section di Bawah Poster */}
-                        <View style={styles.info}>
-                            <Text
-                                style={[styles.title, { color: colors.text }]}
-                                numberOfLines={1}
-                            >
-                                {item.name}
-                            </Text>
-                            <View style={styles.meta}>
-                                <Text style={styles.rating}>
-                                    ⭐ {item.rating?.average || "N/A"}
+                            {/* Title Overlay */}
+                            <View style={styles.posterInfo}>
+                                <Text
+                                    style={styles.movieTitle}
+                                    numberOfLines={2}
+                                >
+                                    {item.name}
                                 </Text>
                             </View>
                         </View>
@@ -97,60 +147,108 @@ const styles = StyleSheet.create({
         flex: 1,
         justifyContent: "center",
         alignItems: "center",
+        padding: 40,
+    },
+    iconCircle: {
+        width: 120,
+        height: 120,
+        borderRadius: 60,
+        justifyContent: "center",
+        alignItems: "center",
+        marginBottom: 20,
+    },
+    emptyTitle: {
+        fontSize: 20,
+        fontWeight: "800",
+        marginBottom: 8,
+    },
+    emptySubtitle: {
+        fontSize: 14,
+        color: "gray",
+        textAlign: "center",
+        lineHeight: 20,
+        marginBottom: 25,
+    },
+    discoverBtn: {
+        paddingHorizontal: 30,
+        paddingVertical: 12,
+        borderRadius: 25,
+    },
+    discoverBtnText: {
+        color: "white",
+        fontWeight: "700",
     },
     listContainer: {
-        paddingTop: 110, // Agar tidak tertutup header transparan
-        paddingHorizontal: 16,
-        paddingBottom: 30,
+        paddingTop: 110,
+        paddingHorizontal: PADDING_SCREEN,
+        paddingBottom: 100,
+    },
+    columnWrapper: {
+        justifyContent: "space-between",
+        marginBottom: GAP,
     },
     card: {
         width: cardWidth,
-        margin: 8,
-        borderRadius: 16,
+        borderRadius: 12,
         overflow: "hidden",
-        elevation: 4,
+        backgroundColor: "#111",
+        elevation: 5,
         shadowColor: "#000",
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.2,
-        shadowRadius: 4,
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.3,
+        shadowRadius: 5,
     },
     imageContainer: {
-        position: "relative",
         width: "100%",
         aspectRatio: 2 / 3,
+        position: "relative",
     },
     poster: {
         width: "100%",
         height: "100%",
         resizeMode: "cover",
     },
-    favoriteBadge: {
+    ratingBadge: {
+        position: "absolute",
+        top: 8,
+        left: 8,
+        backgroundColor: "rgba(0,0,0,0.6)",
+        flexDirection: "row",
+        alignItems: "center",
+        paddingHorizontal: 6,
+        paddingVertical: 3,
+        borderRadius: 6,
+    },
+    ratingText: {
+        color: "#fff",
+        fontSize: 10,
+        fontWeight: "800",
+        marginLeft: 4,
+    },
+    removeBtn: {
         position: "absolute",
         top: 8,
         right: 8,
-        backgroundColor: "rgba(255, 255, 255, 0.9)",
-        width: 32,
-        height: 32,
-        borderRadius: 16,
+        width: 30,
+        height: 30,
+        borderRadius: 15,
+        backgroundColor: "rgba(255,255,255,0.9)",
         justifyContent: "center",
         alignItems: "center",
-        zIndex: 2,
     },
-    info: {
+    posterInfo: {
+        position: "absolute",
+        bottom: 0,
+        left: 0,
+        right: 0,
         padding: 10,
     },
-    title: {
-        fontSize: 14,
-        fontWeight: "bold",
-        marginBottom: 4,
-    },
-    meta: {
-        flexDirection: "row",
-        alignItems: "center",
-    },
-    rating: {
+    movieTitle: {
+        color: "#fff",
         fontSize: 12,
-        color: "#F5C518",
-        fontWeight: "600",
+        fontWeight: "800",
+        textShadowColor: "rgba(0, 0, 0, 0.8)",
+        textShadowOffset: { width: 0, height: 1 },
+        shadowRadius: 4,
     },
 });
