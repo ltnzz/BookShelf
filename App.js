@@ -11,34 +11,34 @@ import { FavoriteProvider } from "./context/favorite.context";
 const Stack = createNativeStackNavigator();
 
 export default function App() {
-    return (
-        <GestureHandlerRootView style={{ flex: 1 }}>
-            <ThemeProvider>
-                <FavoriteProvider>
-                    <NavigationContainer>
-                        <Stack.Navigator
-                            screenOptions={{
-                                // headerRight: () => <ThemeToggleButton />, 
-                                header: (props) => <Header {...props} />,
-                                headerTransparent: true,
-                            }}
-                        >
-                            <Stack.Screen
-                                name="Main"
-                                component={TabNavigator}
-                            />
+	return (
+		<GestureHandlerRootView style={{ flex: 1 }}>
+			<ThemeProvider>
+				<FavoriteProvider>
+					<NavigationContainer>
+						<Stack.Navigator
+							screenOptions={{
+								// headerRight: () => <ThemeToggleButton />,
+								header: (props) => <Header {...props} />,
+								headerTransparent: true,
+							}}
+						>
+							<Stack.Screen
+								name="Main"
+								component={TabNavigator}
+							/>
 
-                            <Stack.Screen
-                                name="Detail"
-                                component={DetailScreen}
-                                options={{
-                                    headerTitle: "Detail",
-                                }}
-                            />
-                        </Stack.Navigator>
-                    </NavigationContainer>
-                </FavoriteProvider>
-            </ThemeProvider>
-        </GestureHandlerRootView>
-    );
+							<Stack.Screen
+								name="Detail"
+								component={DetailScreen}
+								options={{
+									headerTitle: "Detail",
+								}}
+							/>
+						</Stack.Navigator>
+					</NavigationContainer>
+				</FavoriteProvider>
+			</ThemeProvider>
+		</GestureHandlerRootView>
+	);
 }
