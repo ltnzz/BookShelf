@@ -6,19 +6,33 @@ import {
     TouchableOpacity,
     ActivityIndicator,
 } from "react-native";
-import { useEffect, useState } from "react";
+import { useEffect, useState } from "react"; // Pastikan useState di-import
 import { useTheme } from "../hooks/useTheme";
 import { getShowDetail, getAllShows } from "../services/movie.service";
 import CategoryRow from "../components/category.row";
+import { useFavorite } from "../hooks/useFavorite";
 
 export default function DetailScreen({ route, navigation }) {
     const { id } = route.params;
     const { colors } = useTheme();
 
+    // 1. TAMBAHIN STATE INI BIAR GAK CRASH
     const [show, setShow] = useState(null);
-    const [relatedShows, setRelatedShows] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [isFavorite, setIsFavorite] = useState(false);
+    const [relatedShows, setRelatedShows] = useState([]);
+
+    const { addFavorite, removeFavorite, isFavorite } = useFavorite();
+
+    // isFav isinya boolean (true/false)
+    const isFav = isFavorite(id);
+
+    const toggleFavorite = () => {
+        if (isFav) {
+            removeFavorite(show.id);
+        } else {
+            addFavorite(show);
+        }
+    };
 
     useEffect(() => {
         const fetchAllData = async () => {
@@ -26,6 +40,7 @@ export default function DetailScreen({ route, navigation }) {
                 setLoading(true);
                 const detailData = await getShowDetail(id);
                 setShow(detailData);
+
                 const allShowsRaw = await getAllShows();
                 const allShows = allShowsRaw.map((item) => item.show || item);
                 const recommended = allShows.filter(
@@ -46,8 +61,6 @@ export default function DetailScreen({ route, navigation }) {
 
         fetchAllData();
     }, [id]);
-
-    const toggleFavorite = () => setIsFavorite(!isFavorite);
 
     if (loading) {
         return (
@@ -104,7 +117,8 @@ export default function DetailScreen({ route, navigation }) {
                 <TouchableOpacity
                     onPress={toggleFavorite}
                     style={{
-                        backgroundColor: isFavorite
+                        // 2. GANTI isFavorite JADI isFav
+                        backgroundColor: isFav
                             ? "#FF3B30"
                             : colors.primary || "#007AFF",
                         paddingVertical: 14,
@@ -113,10 +127,9 @@ export default function DetailScreen({ route, navigation }) {
                         marginBottom: 25,
                     }}
                 >
+                    {/* 2. GANTI isFavorite JADI isFav */}
                     <Text style={{ color: "white", fontWeight: "bold" }}>
-                        {isFavorite
-                            ? "Hapus dari Favorit"
-                            : "Tambah ke Favorit"}
+                        {isFav ? "Hapus dari Favorit" : "Tambah ke Favorit"}
                     </Text>
                 </TouchableOpacity>
 
@@ -153,4 +166,3 @@ export default function DetailScreen({ route, navigation }) {
         </ScrollView>
     );
 }
-
