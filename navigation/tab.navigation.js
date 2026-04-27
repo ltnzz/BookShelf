@@ -3,7 +3,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { BlurView } from "expo-blur";
 import { useTheme } from "../hooks/useTheme";
 import HomeScreen from "../screens/home.screen";
-import BrowseScreen from "../screens/browse.screen";
+import SearchScreen from "../screens/search.screen";
 import FavoriteScreen from "../screens/favorite.screen";
 import AboutScreen from "../screens/about.screen";
 
@@ -63,7 +63,7 @@ export const TabNavigator = () => {
 
                     if (route.name === "Home") {
                         iconName = focused ? "home" : "home-outline";
-                    } else if (route.name === "Browse") {
+                    } else if (route.name === "Search") {
                         iconName = focused ? "search" : "search-outline";
                     } else if (route.name === "Favorite") {
                         iconName = focused ? "heart" : "heart-outline";
@@ -80,7 +80,7 @@ export const TabNavigator = () => {
             })}
         >
             <Tab.Screen name="Home" component={HomeScreen} />
-            <Tab.Screen name="Browse" component={BrowseScreen} />
+            <Tab.Screen name="Search" component={SearchScreen} />
             <Tab.Screen name="Favorite" component={FavoriteScreen} />
             <Tab.Screen name="About" component={AboutScreen} />
         </Tab.Navigator>
