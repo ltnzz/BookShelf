@@ -3,9 +3,9 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { useEffect, useState } from "react";
 import { useTheme } from "../hooks/useTheme";
 import { getAllShows } from "../services/movie.service";
-
 import Banner from "../components/banner";
 import CategoryRow from "../components/category.row";
+import Footer from "../components/footer";
 
 export default function HomeScreen({ navigation }) {
     const { colors } = useTheme();
@@ -82,6 +82,7 @@ export default function HomeScreen({ navigation }) {
                 keyExtractor={(item) => item}
                 showsVerticalScrollIndicator={false}
                 ListHeaderComponent={<Banner data={bannerData} />}
+                ListFooterComponent={Footer}
                 refreshing={refreshing}
                 onRefresh={() => {
                     setRefreshing(true);
@@ -104,4 +105,3 @@ export default function HomeScreen({ navigation }) {
         </SafeAreaView>
     );
 }
-
