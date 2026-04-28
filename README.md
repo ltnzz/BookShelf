@@ -1,6 +1,6 @@
 # MovieDex - Project UTS Pemrograman Mobile Lanjut
 
-**MovieDex** adalah aplikasi katalog film modern yang dibangun menggunakan React Native dan Expo. Aplikasi ini memungkinkan pengguna untuk menjelajahi berbagai serial TV dan film menggunakan integrasi API real-time, lengkap dengan fitur pencarian, favorit, dan manajemen tema (Dark/Light mode).
+**MovieDex** adalah aplikasi katalog film yang dibangun menggunakan React Native dan Expo. Aplikasi ini memungkinkan pengguna untuk menjelajahi berbagai serial TV dan film menggunakan integrasi API real-time, lengkap dengan fitur pencarian, favorit, dan manajemen tema (Dark/Light mode).
 
 ---
 
