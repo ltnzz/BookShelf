@@ -4,7 +4,6 @@ import { useTheme } from "../hooks/useTheme";
 import { getAllShows } from "../services/movie.service";
 import Banner from "../components/banner";
 import CategoryRow from "../components/category.row";
-import Footer from "../components/footer";
 import LoadingState from "../components/loading.state";
 import ErrorState from "../components/error.state";
 import { LinearGradient } from "expo-linear-gradient";
@@ -31,8 +30,8 @@ export default function HomeScreen({ navigation }) {
 				),
 			];
 			setCategories(allGenres.slice(0, 12));
-		} catch (err) {
-			setError("Gagal memuat katalog film.");
+		} catch (error) {
+			setError(error.message);
 		} finally {
 			setLoading(false);
 			setRefreshing(false);
@@ -81,16 +80,12 @@ export default function HomeScreen({ navigation }) {
 						<Banner data={bannerData} navigation={navigation} />
 						<View style={styles.trendingSection}>
 							<CategoryRow
-								title="Top 10 Hari Ini"
+								title="Top 10 Picks Today"
 								data={trendingShows}
 								navigation={navigation}
+                                isGenre={false}
 							/>
 						</View>
-					</View>
-				}
-				ListFooterComponent={
-					<View style={styles.footerWrapper}>
-						<Footer />
 					</View>
 				}
 				refreshing={refreshing}
@@ -106,6 +101,8 @@ export default function HomeScreen({ navigation }) {
 					const categoryShows = shows.filter((show) =>
 						show.genres?.includes(genre)
 					);
+
+                    if (categoryShows.length === 0) return null;
 
 					return (
 						<View style={styles.rowWrapper}>
@@ -140,10 +137,6 @@ const styles = StyleSheet.create({
 	},
 	rowWrapper: {
 		marginBottom: 15,
-	},
-	footerWrapper: {
-		marginTop: 30,
-		paddingBottom: 50,
 	},
 	listPadding: {
 		paddingBottom: 20,

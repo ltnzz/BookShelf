@@ -5,9 +5,9 @@ import {
 	Image,
 	ScrollView,
 	StyleSheet,
-	Dimensions,
 	FlatList,
 	TouchableOpacity,
+	StatusBar,
 } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Feather, Ionicons } from "@expo/vector-icons";
@@ -17,8 +17,7 @@ import { useFavorite } from "../hooks/useFavorite";
 import CategoryRow from "../components/category.row";
 import LoadingState from "../components/loading.state";
 import ErrorState from "../components/error.state";
-
-const { width } = Dimensions.get("window");
+import { LAYOUT } from "../constants/layout";
 
 export default function DetailScreen({ route, navigation }) {
 	const { id } = route.params;
@@ -30,6 +29,7 @@ export default function DetailScreen({ route, navigation }) {
 	const [relatedShows, setRelatedShows] = useState([]);
 	const [mainLoading, setMainLoading] = useState(true);
 	const [error, setError] = useState(null);
+	const [isExpanded, setIsExpanded] = useState(false);
 
 	const isFav = isFavorite(id);
 
@@ -42,7 +42,7 @@ export default function DetailScreen({ route, navigation }) {
 			if (!detailData) throw new Error("Film tidak ditemukan");
 			setShow(detailData);
 
-			navigation.setParams({ showData: detailData });
+			navigation.setOptions({ headerTitle: detailData.name });
 
 			const [castData, allShowsRaw] = await Promise.all([
 				getCast(id).catch(() => []),
@@ -62,7 +62,7 @@ export default function DetailScreen({ route, navigation }) {
 			setRelatedShows(recommended);
 		} catch (err) {
 			console.error(err);
-			setError("Gagal memuat detail film. Cek koneksi internet.");
+			setError("Gagal memuat detail film.");
 		} finally {
 			setMainLoading(false);
 		}
@@ -77,7 +77,7 @@ export default function DetailScreen({ route, navigation }) {
 		isFav ? removeFavorite(show.id) : addFavorite(show);
 	};
 
-	if (mainLoading) return <LoadingState message="Menyiapkan info film..." />;
+	if (mainLoading) return <LoadingState />;
 	if (error) return <ErrorState message={error} onRetry={fetchAllData} />;
 	if (!show) return null;
 
@@ -86,257 +86,289 @@ export default function DetailScreen({ route, navigation }) {
 		: "Tidak ada sinopsis.";
 
 	return (
-		<ScrollView
-			style={[styles.container, { backgroundColor: colors.background }]}
-		>
-			<View style={styles.imageContainer}>
-				<Image
-					source={{ uri: show.image?.original || show.image?.medium }}
-					style={styles.mainImage}
-				/>
-				<LinearGradient
-					colors={[
-						"transparent",
-						"rgba(0,0,0,0.5)",
-						colors.background,
-					]}
-					style={styles.gradient}
-				/>
-			</View>
-
-			<View style={styles.contentContainer}>
-				<Text style={[styles.title, { color: colors.text }]}>
-					{show.name}
-				</Text>
-
-				<View style={styles.metaRow}>
-					<View
-						style={[
-							styles.badge,
-							{ backgroundColor: colors.primary },
+		<View style={{ flex: 1, backgroundColor: colors.background }}>
+			<StatusBar
+				barStyle="light-content"
+				translucent
+				backgroundColor="transparent"
+			/>
+			<ScrollView showsVerticalScrollIndicator={false}>
+				<View style={styles.imageContainer}>
+					<Image
+						source={{
+							uri: show.image?.original || show.image?.medium,
+						}}
+						style={styles.mainImage}
+					/>
+					<LinearGradient
+						colors={[
+							"transparent",
+							"rgba(0,0,0,0.4)",
+							colors.background,
 						]}
-					>
-						<Text style={styles.badgeText}>{show.type}</Text>
-					</View>
-					<View style={styles.iconInfo}>
-						<Ionicons name="star" size={16} color="#F5C518" />
-						<Text style={[styles.metaText, { color: colors.text }]}>
-							{show.rating?.average || "N/A"}
-						</Text>
-					</View>
-					<View style={styles.iconInfo}>
-						<Feather
-							name="calendar"
-							size={16}
-							color={colors.text}
-							style={{ opacity: 0.6 }}
-						/>
-						<Text style={[styles.metaText, { color: colors.text }]}>
-							{show.premiered?.split("-")[0] || "TBA"}
-						</Text>
-					</View>
-				</View>
-
-				<View
-					style={[
-						styles.actionRow,
-						{
-							backgroundColor: isDarkMode
-								? "rgba(255,255,255,0.06)"
-								: "rgba(0,0,0,0.03)",
-						},
-					]}
-				>
-					<View style={styles.leftAction}>
-						<TouchableOpacity
-							onPress={toggleFavorite}
-							style={[
-								styles.favButton,
-								{
-									backgroundColor: isFav
-										? colors.primary
-										: "transparent",
-									borderColor: colors.primary,
-								},
-							]}
-						>
-							<Ionicons
-								name={isFav ? "heart" : "heart-outline"}
-								size={22}
-								color={isFav ? "#FFF" : colors.primary}
-							/>
-							<Text
-								style={[
-									styles.actionText,
-									{ color: isFav ? "#FFF" : colors.text },
-								]}
-							>
-								{isFav ? "Saved" : "Favorite"}
-							</Text>
-						</TouchableOpacity>
-					</View>
-
-					<View style={styles.divider} />
-
-					<View style={styles.rightAction}>
-						<View style={styles.infoItem}>
-							<Feather
-								name="clock"
-								size={14}
-								color={colors.primary}
-							/>
-							<Text
-								style={[
-									styles.infoValue,
-									{ color: colors.text },
-								]}
-								numberOfLines={1}
-							>
-								{show.schedule?.days?.[0] || "Daily"} •{" "}
-								{show.schedule?.time || "N/A"}
-							</Text>
-						</View>
-						<View style={styles.infoItem}>
-							<Feather
-								name="globe"
-								size={14}
-								color={colors.primary}
-							/>
-							<Text
-								style={[
-									styles.infoValue,
-									{ color: colors.text },
-								]}
-								numberOfLines={1}
-							>
-								{show.language || "English"} •{" "}
-								{show.runtime ? `${show.runtime}m` : "N/A"}
-							</Text>
-						</View>
-					</View>
-				</View>
-
-				<Text style={[styles.sectionTitle, { color: colors.text }]}>
-					Pemain Utama
-				</Text>
-				<FlatList
-					data={cast}
-					horizontal
-					showsHorizontalScrollIndicator={false}
-					keyExtractor={(item, index) => index.toString()}
-					contentContainerStyle={styles.castList}
-					renderItem={({ item }) => (
-						<View style={styles.castCard}>
-							<View
-								style={[
-									styles.avatarContainer,
-									{ borderColor: colors.border },
-								]}
-							>
-								<Image
-									source={{
-										uri:
-											item.person?.image?.medium ||
-											"https://via.placeholder.com/100",
-									}}
-									style={styles.castImage}
-								/>
-							</View>
-							<Text
-								style={[
-									styles.castName,
-									{ color: colors.text },
-								]}
-								numberOfLines={1}
-							>
-								{item.person?.name}
-							</Text>
-						</View>
-					)}
-				/>
-
-				<Text
-					style={[
-						styles.sectionTitle,
-						{ color: colors.text, marginTop: 20 },
-					]}
-				>
-					Sinopsis
-				</Text>
-				<Text style={[styles.summary, { color: colors.text }]}>
-					{cleanSummary}
-				</Text>
-
-				<View style={styles.recommendationWrapper}>
-					<CategoryRow
-						title="Mungkin Kamu Suka"
-						data={relatedShows}
-						navigation={navigation}
+						style={styles.gradient}
 					/>
 				</View>
-			</View>
-		</ScrollView>
+
+				<View style={styles.contentContainer}>
+					<Text style={[styles.title, { color: colors.text }]}>
+						{show.name}
+					</Text>
+
+					<View style={styles.metaRow}>
+						<View
+							style={[
+								styles.badge,
+								{ backgroundColor: colors.primary },
+							]}
+						>
+							<Text style={styles.badgeText}>{show.type}</Text>
+						</View>
+
+						{show.genres?.slice(0, 1).map((genre, index) => (
+							<View
+								key={index}
+								style={[
+									styles.badge,
+									{
+										backgroundColor: colors.primary,
+										marginLeft: 6,
+									},
+								]}
+							>
+								<Text style={styles.badgeText}>{genre}</Text>
+							</View>
+						))}
+
+						<View style={styles.iconInfo}>
+							<Ionicons name="star" size={16} color="#F5C518" />
+							<Text
+								style={[
+									styles.metaText,
+									{ color: colors.text },
+								]}
+							>
+								{show.rating?.average || "N/A"}
+							</Text>
+						</View>
+						<View style={styles.iconInfo}>
+							<Feather
+								name="calendar"
+								size={16}
+								color={colors.text}
+								style={{ opacity: 0.6 }}
+							/>
+							<Text
+								style={[
+									styles.metaText,
+									{ color: colors.text },
+								]}
+							>
+								{show.premiered?.split("-")[0] || "TBA"}
+							</Text>
+						</View>
+					</View>
+
+					<View
+						style={[
+							styles.actionRow,
+							{
+								backgroundColor: isDarkMode
+									? "rgba(255,255,255,0.06)"
+									: "rgba(0,0,0,0.03)",
+							},
+						]}
+					>
+						<View style={styles.leftAction}>
+							<TouchableOpacity
+								onPress={toggleFavorite}
+								style={[
+									styles.favButton,
+									{
+										backgroundColor: isFav
+											? colors.primary
+											: "transparent",
+										borderColor: colors.primary,
+									},
+								]}
+							>
+								<Ionicons
+									name={isFav ? "heart" : "heart-outline"}
+									size={20}
+									color={isFav ? "#FFF" : colors.primary}
+								/>
+								<Text
+									style={[
+										styles.actionText,
+										{ color: isFav ? "#FFF" : colors.text },
+									]}
+								>
+									{isFav ? "Saved" : "Favorite"}
+								</Text>
+							</TouchableOpacity>
+						</View>
+
+						<View style={styles.divider} />
+
+						<View style={styles.rightAction}>
+							<View style={styles.infoItem}>
+								<Feather
+									name="clock"
+									size={13}
+									color={colors.primary}
+								/>
+								<Text
+									style={[
+										styles.infoValue,
+										{ color: colors.text },
+									]}
+									numberOfLines={1}
+								>
+									{show.schedule?.days?.[0] || "Daily"} •{" "}
+									{show.schedule?.time || "N/A"}
+								</Text>
+							</View>
+							<View style={styles.infoItem}>
+								<Feather
+									name="globe"
+									size={13}
+									color={colors.primary}
+								/>
+								<Text
+									style={[
+										styles.infoValue,
+										{ color: colors.text },
+									]}
+									numberOfLines={1}
+								>
+									{show.language || "English"} •{" "}
+									{show.runtime ? `${show.runtime}m` : "N/A"}
+								</Text>
+							</View>
+						</View>
+					</View>
+
+					<Text style={[styles.sectionTitle, { color: colors.text }]}>
+						Cast
+					</Text>
+					<FlatList
+						data={cast}
+						horizontal
+						showsHorizontalScrollIndicator={false}
+						keyExtractor={(item, index) => `cast-${index}`}
+						contentContainerStyle={styles.castList}
+						renderItem={({ item }) => (
+							<View style={styles.castCard}>
+								<View
+									style={[
+										styles.avatarContainer,
+										{ borderColor: colors.border },
+									]}
+								>
+									<Image
+										source={{
+											uri:
+												item.person?.image?.medium ||
+												"https://via.placeholder.com/100",
+										}}
+										style={styles.castImage}
+									/>
+								</View>
+								<Text
+									style={[
+										styles.castName,
+										{ color: colors.text },
+									]}
+									numberOfLines={1}
+								>
+									{item.person?.name}
+								</Text>
+							</View>
+						)}
+					/>
+
+					<Text
+						style={[
+							styles.sectionTitle,
+							{ color: colors.text, marginTop: 30 },
+						]}
+					>
+						Sinopsis
+					</Text>
+					<View>
+						<Text
+							style={[styles.summary, { color: colors.text }]}
+							numberOfLines={isExpanded ? undefined : 4}
+						>
+							{cleanSummary}
+						</Text>
+						{cleanSummary.length > 250 && (
+							<TouchableOpacity
+								onPress={() => setIsExpanded(!isExpanded)}
+								style={styles.readMoreBtn}
+							>
+								<Text
+									style={[
+										styles.readMoreText,
+										{ color: colors.primary },
+									]}
+								>
+									{isExpanded
+										? "See Less"
+										: "See More..."}
+								</Text>
+								<Feather
+									name={
+										isExpanded
+											? "chevron-up"
+											: "chevron-down"
+									}
+									size={14}
+									color={colors.primary}
+								/>
+							</TouchableOpacity>
+						)}
+					</View>
+
+					<View style={styles.recommendationWrapper}>
+						<CategoryRow
+							title="Suggested for You"
+							data={relatedShows}
+							navigation={navigation}
+							isGenre={false}
+						/>
+					</View>
+				</View>
+			</ScrollView>
+		</View>
 	);
 }
 
 const styles = StyleSheet.create({
-	container: {
-		flex: 1,
-	},
 	imageContainer: {
-		width: width,
-		height: 550,
+		width: LAYOUT.windowWidth,
+		height: 500,
 		position: "relative",
 	},
-	mainImage: {
-		width: "100%",
-		height: "100%",
-		resizeMode: "cover",
-	},
-	gradient: {
-		position: "absolute",
-		bottom: 0,
-		width: "100%",
-		height: "60%",
-	},
-
-	contentContainer: {
-		paddingHorizontal: 20,
-		marginTop: -50,
-	},
+	mainImage: { width: "100%", height: "100%", resizeMode: "cover" },
+	gradient: { position: "absolute", bottom: 0, width: "100%", height: "70%" },
+	contentContainer: { paddingHorizontal: 20, marginTop: -60 },
 	title: {
-		fontSize: 34,
+		fontSize: 32,
 		fontWeight: "900",
 		marginBottom: 12,
 		letterSpacing: -0.5,
 	},
-	metaRow: {
-		flexDirection: "row",
-		alignItems: "center",
-		marginBottom: 25,
-	},
-	iconInfo: {
-		flexDirection: "row",
-		alignItems: "center",
-		marginLeft: 18,
-	},
-	badge: {
-		paddingHorizontal: 12,
-		paddingVertical: 5,
-		borderRadius: 6,
-	},
+	metaRow: { flexDirection: "row", alignItems: "center", marginBottom: 25 },
+	iconInfo: { flexDirection: "row", alignItems: "center", marginLeft: 18 },
+	badge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 6 },
 	badgeText: {
 		color: "white",
-		fontSize: 11,
+		fontSize: 10,
 		fontWeight: "800",
 		textTransform: "uppercase",
 	},
-	metaText: {
-		fontSize: 15,
-		fontWeight: "700",
-		marginLeft: 6,
-	},
-
+	metaText: { fontSize: 14, fontWeight: "700", marginLeft: 6 },
 	actionRow: {
 		flexDirection: "row",
 		alignItems: "center",
@@ -344,109 +376,63 @@ const styles = StyleSheet.create({
 		borderRadius: 20,
 		marginBottom: 35,
 		borderWidth: 1,
-		borderColor: "rgba(128,128,128,0.15)",
+		borderColor: "rgba(128,128,128,0.1)",
 	},
-	leftAction: {
-		flex: 1,
-		justifyContent: "center",
-	},
+	leftAction: { flex: 1 },
 	favButton: {
 		flexDirection: "row",
 		alignItems: "center",
 		justifyContent: "center",
-		paddingVertical: 10,
+		paddingVertical: 8,
 		paddingHorizontal: 12,
 		borderRadius: 12,
 		borderWidth: 1.5,
 		alignSelf: "flex-start",
 	},
-	actionText: {
-		marginLeft: 8,
-		fontSize: 14,
-		fontWeight: "800",
-	},
-	divider: {
-		width: 1,
-		height: 40,
-		backgroundColor: "rgba(128,128,128,0.2)",
-		marginHorizontal: 15,
-	},
-	rightAction: {
-		flex: 1.4,
-		justifyContent: "center",
-	},
-	infoItem: {
-		flexDirection: "row",
-		alignItems: "center",
-		marginVertical: 2,
-	},
-	infoValue: {
-		fontSize: 12,
-		fontWeight: "700",
-		marginLeft: 8,
-		opacity: 0.9,
-	},
+	actionText: { marginLeft: 6, fontSize: 13, fontWeight: "800" },
 	divider: {
 		width: 1,
 		height: 35,
-		backgroundColor: "rgba(128,128,128,0.25)",
+		backgroundColor: "rgba(128,128,128,0.2)",
 		marginHorizontal: 10,
 	},
-
-	sectionTitle: {
-		fontSize: 22,
-		fontWeight: "900",
-		marginBottom: 18,
-		letterSpacing: 0.3,
-	},
-	castList: {
-		paddingRight: 20,
-	},
-	castCard: {
-		width: 90,
-		marginRight: 16,
-		alignItems: "center",
-	},
+	rightAction: { flex: 1.5, justifyContent: "center" },
+	infoItem: { flexDirection: "row", alignItems: "center", marginVertical: 1 },
+	infoValue: { fontSize: 11, fontWeight: "700", marginLeft: 6, opacity: 0.8 },
+	sectionTitle: { fontSize: 20, fontWeight: "900", marginBottom: 15 },
+	castList: { paddingRight: 20 },
+	castCard: { width: 80, marginRight: 15, alignItems: "center" },
 	avatarContainer: {
-		width: 76,
-		height: 76,
-		borderRadius: 38,
+		width: 70,
+		height: 70,
+		borderRadius: 35,
 		borderWidth: 2,
-		padding: 3,
-		marginBottom: 10,
-		backgroundColor: "transparent",
+		padding: 2,
+		marginBottom: 8,
 	},
 	castImage: {
 		width: "100%",
 		height: "100%",
-		borderRadius: 35,
+		borderRadius: 32,
 		backgroundColor: "#333",
 	},
-	castName: {
-		fontSize: 12,
-		fontWeight: "700",
-		textAlign: "center",
-		width: "100%",
-	},
-	characterName: {
-		fontSize: 11,
-		color: "gray",
-		textAlign: "center",
-		width: "100%",
-		marginTop: 2,
-		fontStyle: "italic",
-	},
-
+	castName: { fontSize: 11, fontWeight: "700", textAlign: "center" },
 	summary: {
-		fontSize: 16,
-		lineHeight: 26,
-		opacity: 0.85,
-		marginBottom: 40,
+		fontSize: 15,
+		lineHeight: 24,
+		opacity: 0.8,
 		textAlign: "justify",
 	},
+	readMoreBtn: {
+		flexDirection: "row",
+		alignItems: "center",
+		marginTop: 8,
+		marginBottom: 30,
+	},
+	readMoreText: { fontSize: 13, fontWeight: "800", marginRight: 4 },
 	recommendationWrapper: {
 		marginHorizontal: -20,
 		marginTop: 10,
-		paddingBottom: 60,
+		paddingBottom: 50,
 	},
 });

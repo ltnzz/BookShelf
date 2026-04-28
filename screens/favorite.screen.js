@@ -13,9 +13,9 @@ import { useFavorite } from "../hooks/useFavorite";
 import { useTheme } from "../hooks/useTheme";
 import { Ionicons } from "@expo/vector-icons";
 import { LinearGradient } from "expo-linear-gradient";
+import { LAYOUT } from "../constants/layout";
 
 const { width } = Dimensions.get("window");
-
 const GAP = 16;
 const PADDING_SCREEN = 20;
 const cardWidth = (width - PADDING_SCREEN * 2 - GAP) / 2;
@@ -52,7 +52,7 @@ export default function FavoritesScreen({ navigation }) {
 						styles.discoverBtn,
 						{ backgroundColor: colors.primary },
 					]}
-					onPress={() => navigation.navigate("Home")}
+					onPress={() => navigation.navigate("Home")} 
 				>
 					<Text style={styles.discoverBtnText}>Cari Film</Text>
 				</TouchableOpacity>
@@ -76,7 +76,7 @@ export default function FavoritesScreen({ navigation }) {
 				renderItem={({ item }) => (
 					<TouchableOpacity
 						activeOpacity={0.9}
-						style={styles.card}
+						style={[styles.card, { backgroundColor: colors.card }]}
 						onPress={() =>
 							navigation.navigate("Detail", { id: item.id })
 						}
@@ -91,17 +91,11 @@ export default function FavoritesScreen({ navigation }) {
 								style={styles.poster}
 							/>
 
-							{/* Gradasi Lembut */}
 							<LinearGradient
-								colors={[
-									"rgba(0,0,0,0.4)",
-									"transparent",
-									"rgba(0,0,0,0.8)",
-								]}
-								style={StyleSheet.absoluteFill}
+								colors={["transparent", "rgba(0,0,0,0.8)"]}
+								style={styles.gradient}
 							/>
 
-							{/* Rating Badge */}
 							<View style={styles.ratingBadge}>
 								<Ionicons
 									name="star"
@@ -113,7 +107,6 @@ export default function FavoritesScreen({ navigation }) {
 								</Text>
 							</View>
 
-							{/* Button Unfavorite */}
 							<TouchableOpacity
 								style={styles.removeBtn}
 								onPress={() => removeFavorite(item.id)}
@@ -125,7 +118,6 @@ export default function FavoritesScreen({ navigation }) {
 								/>
 							</TouchableOpacity>
 
-							{/* Title Overlay */}
 							<View style={styles.posterInfo}>
 								<Text
 									style={styles.movieTitle}
@@ -157,11 +149,7 @@ const styles = StyleSheet.create({
 		alignItems: "center",
 		marginBottom: 20,
 	},
-	emptyTitle: {
-		fontSize: 20,
-		fontWeight: "800",
-		marginBottom: 8,
-	},
+	emptyTitle: { fontSize: 20, fontWeight: "800", marginBottom: 8 },
 	emptySubtitle: {
 		fontSize: 14,
 		color: "gray",
@@ -174,40 +162,26 @@ const styles = StyleSheet.create({
 		paddingVertical: 12,
 		borderRadius: 25,
 	},
-	discoverBtnText: {
-		color: "white",
-		fontWeight: "700",
-	},
+	discoverBtnText: { color: "white", fontWeight: "700" },
 	listContainer: {
-		paddingTop: 110,
+		paddingTop: 110, 
 		paddingHorizontal: PADDING_SCREEN,
 		paddingBottom: 100,
 	},
-	columnWrapper: {
-		justifyContent: "space-between",
-		marginBottom: GAP,
-	},
+	columnWrapper: { justifyContent: "space-between", marginBottom: GAP },
 	card: {
 		width: cardWidth,
-		borderRadius: 12,
+		borderRadius: 16,
 		overflow: "hidden",
-		backgroundColor: "#111",
 		elevation: 5,
 		shadowColor: "#000",
 		shadowOffset: { width: 0, height: 4 },
 		shadowOpacity: 0.3,
 		shadowRadius: 5,
 	},
-	imageContainer: {
-		width: "100%",
-		aspectRatio: 2 / 3,
-		position: "relative",
-	},
-	poster: {
-		width: "100%",
-		height: "100%",
-		resizeMode: "cover",
-	},
+	imageContainer: { width: "100%", aspectRatio: 2 / 3, position: "relative" },
+	poster: { width: "100%", height: "100%", resizeMode: "cover" },
+	gradient: { ...StyleSheet.absoluteFillObject },
 	ratingBadge: {
 		position: "absolute",
 		top: 8,
@@ -229,9 +203,9 @@ const styles = StyleSheet.create({
 		position: "absolute",
 		top: 8,
 		right: 8,
-		width: 30,
-		height: 30,
-		borderRadius: 15,
+		width: 32,
+		height: 32,
+		borderRadius: 16,
 		backgroundColor: "rgba(255,255,255,0.9)",
 		justifyContent: "center",
 		alignItems: "center",
@@ -245,7 +219,7 @@ const styles = StyleSheet.create({
 	},
 	movieTitle: {
 		color: "#fff",
-		fontSize: 12,
+		fontSize: 13,
 		fontWeight: "800",
 		textShadowColor: "rgba(0, 0, 0, 0.8)",
 		textShadowOffset: { width: 0, height: 1 },
