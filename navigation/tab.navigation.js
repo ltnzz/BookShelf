@@ -17,6 +17,8 @@ export const TabNavigator = () => {
 			screenOptions={({ route }) => ({
 				headerShown: false,
 
+                sceneContainerStyle: { backgroundColor: '#0F090B' },
+
 				tabBarActiveTintColor: colors.tabActive,
 				tabBarInactiveTintColor: colors.tabInactive,
 
@@ -48,12 +50,14 @@ export const TabNavigator = () => {
 
 				tabBarBackground: () => (
 					<BlurView
-						intensity={80}
+						intensity={35}
 						tint={colors.tabBlur}
 						style={{
 							flex: 1,
 							borderRadius: 30,
 							overflow: "hidden",
+                            borderWidth: 2,
+                            borderColor: colors.border
 						}}
 					/>
 				),
@@ -79,7 +83,7 @@ export const TabNavigator = () => {
 				},
 			})}
 		>
-			<Tab.Screen name="Home" component={HomeScreen} />
+			<Tab.Screen name="Home" component={HomeScreen} options={{ title: 'Moviedex' }}/>
 			<Tab.Screen name="Search" component={SearchScreen} />
 			<Tab.Screen name="Favorite" component={FavoriteScreen} />
 			<Tab.Screen name="About" component={AboutScreen} />
