@@ -1,49 +1,68 @@
-import { createContext, useReducer, useContext } from "react";
+import React, { createContext, useReducer, useEffect } from "react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 
-const initialState = {
-	favorites: [],
-};
+export const FavoriteContext = createContext();
 
 const favoriteReducer = (state, action) => {
 	switch (action.type) {
+		case "SET_FAVORITES":
+			return { ...state, favorites: action.payload };
 		case "ADD_FAVORITE":
-			if (state.favorites.some((item) => item.id === action.payload.id)) {
-				return state;
-			}
 			return {
 				...state,
 				favorites: [...state.favorites, action.payload],
 			};
-
 		case "REMOVE_FAVORITE":
 			return {
 				...state,
 				favorites: state.favorites.filter(
-					(item) => item.id !== action.payload.id
+					(fav) => fav.id !== action.payload
 				),
 			};
-
 		default:
 			return state;
 	}
 };
 
-export const FavoriteContext = createContext();
-
 export const FavoriteProvider = ({ children }) => {
-	const [state, dispatch] = useReducer(favoriteReducer, initialState);
+	const [state, dispatch] = useReducer(favoriteReducer, { favorites: [] });
 
-	const addFavorite = (movie) => {
-		dispatch({ type: "ADD_FAVORITE", payload: movie });
-	};
+	useEffect(() => {
+		const loadFavorites = async () => {
+			try {
+				const saved = await AsyncStorage.getItem("user_favorites");
+				if (saved) {
+					dispatch({
+						type: "SET_FAVORITES",
+						payload: JSON.parse(saved),
+					});
+				}
+			} catch (err) {
+				console.error("Gagal load favorites:", err);
+			}
+		};
+		loadFavorites();
+	}, []);
 
-	const removeFavorite = (id) => {
-		dispatch({ type: "REMOVE_FAVORITE", payload: { id } });
-	};
+	useEffect(() => {
+		const saveFavorites = async () => {
+			try {
+				await AsyncStorage.setItem(
+					"user_favorites",
+					JSON.stringify(state.favorites)
+				);
+			} catch (err) {
+				console.error("Gagal save favorites:", err);
+			}
+		};
+		saveFavorites();
+	}, [state.favorites]);
 
-	const isFavorite = (id) => {
-		return state.favorites.some((item) => item.id === id);
-	};
+	const addFavorite = (item) =>
+		dispatch({ type: "ADD_FAVORITE", payload: item });
+	const removeFavorite = (id) =>
+		dispatch({ type: "REMOVE_FAVORITE", payload: id });
+	const isFavorite = (id) => state.favorites.some((fav) => fav.id === id);
 
 	return (
 		<FavoriteContext.Provider

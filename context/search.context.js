@@ -21,6 +21,7 @@ export const SearchContext = createContext();
 export const SearchProvider = ({ children }) => {
 	const [state, dispatch] = useReducer(searchReducer, { history: [] });
 	const isInitialMount = useRef(true);
+
 	useEffect(() => {
 		const loadHistory = async () => {
 			try {
@@ -37,6 +38,7 @@ export const SearchProvider = ({ children }) => {
 		};
 		loadHistory();
 	}, []);
+
 	useEffect(() => {
 		if (isInitialMount.current) {
 			isInitialMount.current = false;
@@ -47,12 +49,15 @@ export const SearchProvider = ({ children }) => {
 			).catch((err) => console.error("Gagal save history", err));
 		}
 	}, [state.history]);
+
 	const saveSearch = (term) => {
 		if (term?.trim()) {
 			dispatch({ type: "ADD_TO_HISTORY", payload: term.trim() });
 		}
 	};
+
 	const deleteHistory = () => dispatch({ type: "CLEAR_HISTORY" });
+    
 	return (
 		<SearchContext.Provider
 			value={{
