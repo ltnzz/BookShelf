@@ -35,7 +35,7 @@ Pastikan Anda sudah menginstall Node.js dan aplikasi Expo Go di smartphone.
 
 1.  **Clone Repository**
     ```bash
-    git clone [https://github.com/ltnzz/uts-mobile-lanjut-2410501004-LatanzaAkbarFadilah](https://github.com/ltnzz/uts-mobile-lanjut-2410501004-LatanzaAkbarFadilah)
+    git clone https://github.com/ltnzz/uts-mobile-lanjut-2410501004-LatanzaAkbarFadilah
     cd moviedex
     ```
 2.  **Install Dependencies**
