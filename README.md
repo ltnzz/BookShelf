@@ -1,10 +1,10 @@
-# 🎬 MovieDex - Project UTS Pemrograman Mobile Lanjut
+# MovieDex - Project UTS Pemrograman Mobile Lanjut
 
 **MovieDex** adalah aplikasi katalog film modern yang dibangun menggunakan React Native dan Expo. Aplikasi ini memungkinkan pengguna untuk menjelajahi berbagai serial TV dan film menggunakan integrasi API real-time, lengkap dengan fitur pencarian, favorit, dan manajemen tema (Dark/Light mode).
 
 ---
 
-## 👤 Identitas Pengembang
+## Identitas Pengembang
 * **Nama** : Latanza Akbar
 * **NIM** : 2410501004
 * **Kelas** : Pemrograman Mobile Lanjut - B
@@ -12,7 +12,7 @@
 
 ---
 
-## 🚀 Tech Stack
+## Tech Stack
 Aplikasi ini dibangun menggunakan ekosistem JavaScript modern:
 * **Framework**: [React Native](https://reactnative.dev/) (Expo SDK)
 * **Navigation**: [React Navigation](https://reactnavigation.org/) (Native Stack & Bottom Tabs)
@@ -23,13 +23,13 @@ Aplikasi ini dibangun menggunakan ekosistem JavaScript modern:
 
 ---
 
-## 🛠️ Cara Run Project
+## Cara Run Project
 
 Pastikan Anda sudah menginstall Node.js dan aplikasi Expo Go di smartphone.
 
 1.  **Clone Repository**
     ```bash
-    git clone [https://github.com/username/moviedex.git](https://github.com/username/moviedex.git)
+    git clone [https://github.com/ltnzz/uts-mobile-lanjut-2410501004-LatanzaAkbarFadilah](https://github.com/ltnzz/uts-mobile-lanjut-2410501004-LatanzaAkbarFadilah)
     cd moviedex
     ```
 2.  **Install Dependencies**
@@ -44,20 +44,24 @@ Pastikan Anda sudah menginstall Node.js dan aplikasi Expo Go di smartphone.
 
 ---
 
-## 📸 Screenshots
+## Screenshots
 | Home (Banner) | Detail Screen | Browse/Search | Favorites | About Us |
 |---|---|---|---|---|
-| ![Home](https://via.placeholder.com/150x300?text=Home) | ![Detail](https://via.placeholder.com/150x300?text=Detail) | ![Browse](https://via.placeholder.com/150x300?text=Browse) | ![Fav](https://via.placeholder.com/150x300?text=Favorites) | ![About](https://via.placeholder.com/150x300?text=About) |
+| ![Home](./screenshots/home.jpeg) | ![Detail](./screenshots/detail.jpeg) | ![Browse](./screenshots/browse.jpeg) | ![Fav](./screenshots/favorite.jpeg) | ![About](./screenshots/profile.jpeg) |
 
 ---
 
-## 🎥 Video Demo
+## Video Demo
 [Klik di sini untuk menonton Video Demo Aplikasi](https://link-video-demo-lu.com)
 
 ---
 
-## 🧠 Penjelasan State Management
-Aplikasi ini menggunakan **React Context API** untuk manajemen state global karena efisiensinya dalam menangani data yang dibutuhkan oleh banyak komponen tanpa terjadi *prop-drilling*.
+## Penjelasan State Management
+Pada project ini saya memilih menggunakan Context API sebagai solusi state management. Alasan utamanya karena kebutuhan aplikasi MovieDex yang saya buat masih tergolong tidak terlalu kompleks, sehingga belum memerlukan library tambahan seperti Redux atau sejenisnya. Dengan Context API, saya bisa mengelola state secara global dan membagikannya ke berbagai komponen tanpa perlu melakukan prop drilling, jadi struktur kode terasa lebih sederhana dan mudah dipahami.
+
+Selain itu, penggunaan Context API juga membantu saya untuk lebih memahami konsep dasar state management di React Native, terutama dalam mengatur alur data agar tetap terstruktur. Walaupun sempat mengalami kendala seperti state yang tidak terorganisir dengan baik dan berdampak ke performa (misalnya transisi yang tidak smooth), hal itu justru menjadi pembelajaran penting bagi saya.
+
+Menurut saya, Context API sudah cukup memenuhi kebutuhan project ini karena ringan, built-in, dan mudah diimplementasikan. Namun, saya juga menyadari bahwa untuk aplikasi yang lebih besar dan kompleks, mungkin akan lebih efektif jika menggunakan state management library yang lebih advanced. 
 
 1.  **ThemeContext**: Mengelola *switching* antara Dark Mode dan Light Mode. State ini menyimpan objek warna (`colors`) yang digunakan secara konsisten di seluruh komponen dan navigator untuk mencegah glitch visual.
 2.  **FavoriteContext**: Mengelola array data film yang disimpan oleh pengguna ke dalam daftar favorit. Data ini bersifat persisten (bisa dikembangkan ke Async Storage) sehingga pengguna tidak kehilangan daftar simpanannya saat berpindah layar.
@@ -65,16 +69,16 @@ Aplikasi ini menggunakan **React Context API** untuk manajemen state global kare
 
 ---
 
-## 📚 Referensi
+## Referensi
 * [React Navigation Docs](https://reactnavigation.org/docs/getting-started) untuk struktur navigasi.
 * [TVMaze API Documentation](https://www.tvmaze.com/api) sebagai sumber data utama.
 * [React Native Reanimated Layout Animations](https://docs.swmansion.com/react-native-reanimated/docs/layout-animations/entering-exiting-animations/) untuk referensi transisi screen.
 
 ---
 
-## 📝 Refleksi
-Dalam pengerjaan proyek MovieDex ini, saya belajar banyak mengenai kompleksitas membangun User Experience (UX) yang *fluid* di perangkat mobile. Tantangan terbesar yang saya hadapi adalah menangani transisi antar layar agar tidak terjadi "glitch" warna putih, terutama saat aplikasi menggunakan tema gelap. Hal ini menuntut pemahaman mendalam mengenai siklus hidup komponen di React Navigation dan bagaimana *native stack* merender *background* di balik layar.
+## Refleksi
+Refleksi saya pada pengerjaan project ini cukup membuka insight baru, terutama soal pentingnya struktur dan perencanaan dari awal. Salah satu kesulitan utama yang saya hadapi ada di bagian state management dan pengaturan alur data antar komponen. Awalnya terasa sepele, tapi makin ke tengah pengembangan, mulai terasa efeknya state jadi sulit dikontrol dan beberapa komponen tidak sinkron.
 
-Selain itu, implementasi fitur *auto-swipe banner* yang mulus mengajarkan saya pentingnya optimasi performa pada komponen `FlatList` dengan menggunakan `getItemLayout` dan penggunaan `useRef` untuk menghindari re-render yang tidak perlu. Saya menyadari bahwa hal-hal kecil seperti menyesuaikan urutan badge genre berdasarkan kategori yang diklik pengguna memberikan dampak besar pada perasaan "personal" di dalam aplikasi.
+Bug yang sempat muncul juga cukup mengganggu, terutama di bagian transisi screen yang terasa “ngejegrag” atau tidak smooth. Setelah ditelusuri, ternyata penyebabnya bukan di animasinya, tapi di state yang berubah tidak terstruktur, sehingga render ulang jadi tidak optimal. Selain itu, saya juga sempat mengalami issue pada fetching data yang kadang tidak konsisten, yang ternyata karena handling asynchronous yang kurang rapi.
 
-Proyek ini juga memperdalam pemahaman saya mengenai integrasi API real-time dan manajemen state global menggunakan Context API. Meskipun ada kendala teknis seperti konfigurasi Babel untuk library animasi, proses *debugging* tersebut memberikan pelajaran berharga tentang bagaimana *tooling* JavaScript bekerja di lingkungan *native*. Kedepannya, saya berencana untuk menambahkan fitur persistensi data yang lebih kuat dan integrasi pemutar video untuk trailer film.
+Dari project ini, saya belajar bahwa state management itu bukan cuma soal menyimpan data, tapi bagaimana mengatur alurnya supaya tetap terstruktur dan mudah dipahami. Saya juga jadi lebih paham kapan sebaiknya menggunakan Context API, dan kapan mungkin butuh solusi yang lebih scalable. Ke depannya, saya ingin lebih memperhatikan arsitektur sejak awal dan mencoba eksplorasi library tambahan untuk meningkatkan performa dan maintainability aplikasi.
