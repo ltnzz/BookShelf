@@ -1,9 +1,21 @@
-import { View, Text, FlatList, StyleSheet } from "react-native";
+import {
+	View,
+	Text,
+	FlatList,
+	StyleSheet,
+	TouchableOpacity,
+} from "react-native";
 import { useState, useEffect } from "react";
 import ShowCard from "./show.card";
 import { useTheme } from "../hooks/useTheme";
+import { Feather } from "@expo/vector-icons"; 
 
-export default function CategoryRow({ title, data, navigation }) {
+export default function CategoryRow({
+	title,
+	data,
+	navigation,
+	isGenre = true,
+}) {
 	const { colors } = useTheme();
 	const [infiniteData, setInfiniteData] = useState([]);
 
@@ -16,13 +28,46 @@ export default function CategoryRow({ title, data, navigation }) {
 	if (!data || data.length === 0) return null;
 
 	const handleEndReached = () => {
-		// Infinite scroll logic biar kerasa katalognya banyak
 		setInfiniteData((prevData) => [...prevData, ...data]);
 	};
 
 	return (
 		<View style={styles.container}>
-			<Text style={[styles.title, { color: colors.text }]}>{title}</Text>
+			{/* Header Row Lebih Rapi */}
+			<View style={styles.headerRow}>
+				<View style={styles.titleWrapper}>
+					<View
+						style={[
+							styles.indicator,
+							{ backgroundColor: colors.primary },
+						]}
+					/>
+					<Text style={[styles.title, { color: colors.text }]}>
+						{title}
+					</Text>
+				</View>
+
+				{isGenre && (
+					<TouchableOpacity
+						activeOpacity={0.6}
+						style={styles.seeAllContainer}
+						onPress={() =>
+							navigation.navigate("Browse", { genre: title })
+						}
+					>
+						<Text
+							style={[styles.seeAll, { color: colors.primary }]}
+						>
+							See All
+						</Text>
+						<Feather
+							name="chevron-right"
+							size={14}
+							color={colors.primary}
+						/>
+					</TouchableOpacity>
+				)}
+			</View>
 
 			<FlatList
 				horizontal
@@ -32,7 +77,7 @@ export default function CategoryRow({ title, data, navigation }) {
 				contentContainerStyle={styles.listContent}
 				onEndReached={handleEndReached}
 				onEndReachedThreshold={0.5}
-				snapToAlignment="start"
+				snapToInterval={138} 
 				decelerationRate="fast"
 				renderItem={({ item }) => (
 					<View style={styles.cardWrapper}>
@@ -51,16 +96,39 @@ export default function CategoryRow({ title, data, navigation }) {
 
 const styles = StyleSheet.create({
 	container: {
-		marginBottom: 20,
-		paddingVertical: 10,
+		marginBottom: 25,
+	},
+	headerRow: {
+		flexDirection: "row",
+		justifyContent: "space-between",
+		alignItems: "center",
+		paddingHorizontal: 16,
+		marginBottom: 15,
+	},
+	titleWrapper: {
+		flexDirection: "row",
+		alignItems: "center",
+	},
+	indicator: {
+		width: 4,
+		height: 18,
+		borderRadius: 2,
+		marginRight: 8,
 	},
 	title: {
-		fontSize: 20,
+		fontSize: 18,
 		fontWeight: "900",
-		paddingHorizontal: 16,
-		marginBottom: 12,
-		letterSpacing: 0.3,
+		letterSpacing: 0.5,
 		textTransform: "capitalize",
+	},
+	seeAllContainer: {
+		flexDirection: "row",
+		alignItems: "center",
+		gap: 2,
+	},
+	seeAll: {
+		fontSize: 13,
+		fontWeight: "700",
 	},
 	listContent: {
 		paddingHorizontal: 12,

@@ -1,4 +1,11 @@
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import React from "react";
+import {
+	View,
+	Text,
+	TouchableOpacity,
+	StyleSheet,
+	Platform,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useTheme } from "../hooks/useTheme";
 import ThemeToggleButton from "./dark.mode.toggle";
@@ -7,51 +14,82 @@ import { Feather } from "@expo/vector-icons";
 export const Header = ({ navigation, options, back }) => {
 	const { colors, isDarkMode } = useTheme();
 	const insets = useSafeAreaInsets();
-	const title =
-		options.headerTitle !== undefined ? options.headerTitle : options.title;
+
+	const title = options.headerTitle ?? options.title ?? "";
 
 	const iconBgColor = isDarkMode
-		? "rgba(0,0,0,0.5)"
-		: "rgba(255,255,255,0.7)";
+		? "rgba(15, 9, 11, 0.8)"    
+		: "rgba(255, 255, 255, 0.9)";
 
 	return (
-		<View style={[styles.headerContainer, { paddingTop: insets.top + 10 }]}>
-			<View style={styles.leftWrapper}>
-				{back && (
+		<View
+			style={[
+				styles.headerContainer,
+				{
+					paddingTop: insets.top + 10,
+				},
+			]}
+		>
+			<View style={styles.sideWrapper}>
+				<View style={styles.leftActions}>
+					{back && (
+						<TouchableOpacity
+							onPress={() => navigation.goBack()}
+							style={[
+								styles.iconButton,
+								{ backgroundColor: iconBgColor },
+							]}
+						>
+							<Feather
+								name="chevron-left"
+								size={24}
+								color={colors.text}
+							/>
+						</TouchableOpacity>
+					)}
+
 					<TouchableOpacity
-						onPress={() => navigation.goBack()}
 						style={[
 							styles.iconButton,
-							{ backgroundColor: iconBgColor, marginLeft: -6 },
+							{ backgroundColor: iconBgColor },
 						]}
 					>
-						<Feather
-							name="chevron-left"
-							size={24}
-							color={colors.text}
-						/>
+						<Feather name="user" size={20} color={colors.text} />
 					</TouchableOpacity>
-				)}
-
-				<TouchableOpacity
-					style={[
-						styles.iconButton,
-						{
-							backgroundColor: iconBgColor,
-							marginLeft: back ? 0 : -6,
-						},
-					]}
-					onPress={() => console.log("Ke Halaman Profile")}
-				>
-					<Feather name="user" size={23} color={colors.text} />
-				</TouchableOpacity>
+				</View>
 			</View>
 
-			{/* <Text style={[styles.title, { color: colors.text }]}>
-                {title}
-            </Text> */}
+			<View style={styles.centerWrapper}>
+				<View
+					style={[
+						styles.titleContainer,
+						{
+							backgroundColor: isDarkMode
+								? "transparent"
+								: "rgba(255, 255, 255, 0.4)",
+						},
+					]}
+				>
+					<Text
+						numberOfLines={1}
+						ellipsizeMode="tail"
+						style={[
+							styles.headerTitleText,
+							{
+								color: colors.text,
+								textShadowColor: isDarkMode
+									? "rgba(0,0,0,0.5)"
+									: colors.primary + "40",
+								textShadowRadius: isDarkMode ? 4 : 8,
+							},
+						]}
+					>
+						{title}
+					</Text>
+				</View>
+			</View>
 
-			<View style={[styles.sideContainer, styles.rightAlign]}>
+			<View style={[styles.sideWrapper, styles.rightAlign]}>
 				<View
 					style={[
 						styles.iconButton,
@@ -67,43 +105,60 @@ export const Header = ({ navigation, options, back }) => {
 
 const styles = StyleSheet.create({
 	headerContainer: {
-		paddingBottom: 15,
-		paddingHorizontal: 30,
 		flexDirection: "row",
 		alignItems: "center",
 		justifyContent: "space-between",
 		position: "absolute",
-		top: 5,
+		top: 0,
 		left: 0,
 		right: 0,
 		zIndex: 100,
+		paddingHorizontal: 15,
+		paddingBottom: 15,
 	},
-	sideContainer: {
-		flex: 1,
-		alignItems: "flex-start",
+	sideWrapper: {
+		width: 90,
 	},
-	leftWrapper: {
-		flex: 1,
+	leftActions: {
 		flexDirection: "row",
 		alignItems: "center",
-		gap: 12,
+		gap: 8,
+	},
+	centerWrapper: {
+		flex: 1, 
+		alignItems: "center",
+		justifyContent: "center",
+		paddingHorizontal: 5,
+	},
+	titleContainer: {
+		paddingHorizontal: 12,
+		paddingVertical: 6,
+		borderRadius: 20,
+		maxWidth: "100%",
+	},
+	headerTitleText: {
+		fontSize: 15,
+		fontWeight: "900",
+		textTransform: "uppercase",
+		letterSpacing: 1.2,
+		textAlign: "center",
+		textShadowOffset: { width: 0, height: 1 },
 	},
 	rightAlign: {
 		alignItems: "flex-end",
 	},
 	iconButton: {
-		padding: 6,
-		borderRadius: 20,
+		width: 38,
+		height: 38,
+		borderRadius: 19,
 		justifyContent: "center",
 		alignItems: "center",
-	},
-	title: {
-		flex: 2,
-		textAlign: "center",
-		fontSize: 18,
-		fontWeight: "700",
-		textShadowColor: "rgba(0, 0, 0, 0.3)",
-		textShadowOffset: { width: 0, height: 1 },
-		textShadowRadius: 3,
+		borderWidth: 1,
+		borderColor: "rgba(128,128,128,0.2)",
+		elevation: 3,
+		shadowColor: "#000",
+		shadowOffset: { width: 0, height: 2 },
+		shadowOpacity: 0.2,
+		shadowRadius: 3,
 	},
 });

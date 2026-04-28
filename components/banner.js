@@ -1,20 +1,36 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
 import { View, Text, StyleSheet, Dimensions, Animated } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { useTheme } from "../hooks/useTheme";
 import { TouchableOpacity } from "react-native-gesture-handler";
-
-const { width } = Dimensions.get("window");
-const BANNER_HEIGHT = 550;
+import { LAYOUT } from "../constants/layout";
 
 export default function Banner({ data, navigation }) {
 	const { colors } = useTheme();
 	const [activeIndex, setActiveIndex] = useState(0);
 	const scrollX = useRef(new Animated.Value(0)).current;
+	const flatListRef = useRef(null);
 
 	if (!data || data.length === 0) return null;
 
 	const bannerItems = data.slice(0, 5);
+
+	useEffect(() => {
+		const timer = setInterval(() => {
+			let nextIndex = activeIndex + 1;
+
+			if (nextIndex >= bannerItems.length) {
+				nextIndex = 0;
+			}
+
+			flatListRef.current?.scrollToIndex({
+				index: nextIndex,
+				animated: true,
+			});
+		}, 2500);
+
+		return () => clearInterval(timer);
+	}, [activeIndex]);
 
 	const onViewableItemsChanged = useRef(({ viewableItems }) => {
 		if (viewableItems.length > 0) {
@@ -29,6 +45,7 @@ export default function Banner({ data, navigation }) {
 	return (
 		<View style={styles.container}>
 			<Animated.FlatList
+                ref={flatListRef}
 				data={bannerItems}
 				horizontal
 				pagingEnabled
@@ -42,9 +59,9 @@ export default function Banner({ data, navigation }) {
 				viewabilityConfig={viewabilityConfig}
 				renderItem={({ item, index }) => {
 					const inputRange = [
-						(index - 1) * width,
-						index * width,
-						(index + 1) * width,
+						(index - 1) * LAYOUT.windowWidth,
+						index * LAYOUT.windowWidth,
+						(index + 1) * LAYOUT.windowWidth,
 					];
 
 					const scale = scrollX.interpolate({
@@ -141,12 +158,12 @@ export default function Banner({ data, navigation }) {
 
 const styles = StyleSheet.create({
 	container: {
-		height: BANNER_HEIGHT,
+		height: LAYOUT.bannerHeight,
 		backgroundColor: "#000",
 	},
 	card: {
-		width: width,
-		height: BANNER_HEIGHT,
+		width: LAYOUT.windowWidth,
+		height: LAYOUT.bannerHeight,
 		overflow: "hidden",
 	},
 	image: {
