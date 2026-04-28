@@ -42,10 +42,10 @@ export default function FavoritesScreen({ navigation }) {
 					/>
 				</View>
 				<Text style={[styles.emptyTitle, { color: colors.text }]}>
-					Belum ada favorit
+					No favorites yet
 				</Text>
 				<Text style={styles.emptySubtitle}>
-					Film yang kamu simpan akan muncul di sini.
+					Movies you save will appear here.
 				</Text>
 				<TouchableOpacity
 					style={[
@@ -54,7 +54,7 @@ export default function FavoritesScreen({ navigation }) {
 					]}
 					onPress={() => navigation.navigate("Home")} 
 				>
-					<Text style={styles.discoverBtnText}>Cari Film</Text>
+					<Text style={styles.discoverBtnText}>Find Movies</Text>
 				</TouchableOpacity>
 			</View>
 		);

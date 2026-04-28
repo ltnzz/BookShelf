@@ -28,7 +28,7 @@ export default function App() {
 									header: (props) => <Header {...props} />,
 									headerTransparent: true,
 									animation: "slide_from_right",
-                                    animationDuration: 300,       
+									animationDuration: 300,
 								}}
 							>
 								<Stack.Screen
@@ -42,7 +42,8 @@ export default function App() {
 
 										return {
 											headerTitle:
-												routeName === "Browse"
+												routeName === "Browse" ||
+												routeName === "Home"
 													? "MOVIEDEX"
 													: routeName,
 										};

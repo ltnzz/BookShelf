@@ -139,6 +139,6 @@ const styles = StyleSheet.create({
 		marginBottom: 15,
 	},
 	listPadding: {
-		paddingBottom: 20,
+		paddingBottom: 50,
 	},
 });

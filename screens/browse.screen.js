@@ -55,9 +55,9 @@ export default function BrowseScreen({ route, navigation }) {
 			/>
 
 			<FlatList
+				numColumns={3}
 				data={movies}
 				keyExtractor={(item) => item.id.toString()}
-				numColumns={numColumns}
 				contentContainerStyle={styles.list}
 				columnWrapperStyle={styles.columnWrapper}
 				showsVerticalScrollIndicator={false}
@@ -65,7 +65,7 @@ export default function BrowseScreen({ route, navigation }) {
 					<View style={styles.emptyContainer}>
 						<Ionicons name="film-outline" size={50} color="gray" />
 						<Text style={{ color: "gray", marginTop: 10 }}>
-							Tidak ada film.
+							Not yet released
 						</Text>
 					</View>
 				}
@@ -73,7 +73,7 @@ export default function BrowseScreen({ route, navigation }) {
 					<View
 						style={{
 							width: LAYOUT.cardWidth3Column,
-							marginBottom: gap + 5,
+							marginBottom: LAYOUT.gap,
 						}}
 					>
 						<ShowCard
