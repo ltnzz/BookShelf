@@ -60,8 +60,8 @@ Pastikan Anda sudah menginstall Node.js dan aplikasi Expo Go di smartphone.
 
 ## Video Demo
 
-[Klik di sini untuk menonton Video Demo Aplikasi (Youtube)](https://youtu.be/AiyzMh4bPiQ)
-[Klik di sini untuk menonton Video Demo Aplikasi (Google Drive)](https://drive.google.com/drive/folders/1LE-3sa9ew70U5U8_Vsv3QHvMtCAHBjvT?usp=sharing)
+- [Klik di sini untuk menonton Video Demo Aplikasi (Youtube)](https://youtu.be/AiyzMh4bPiQ)
+- [Klik di sini untuk menonton Video Demo Aplikasi (Google Drive)](https://drive.google.com/drive/folders/1LE-3sa9ew70U5U8_Vsv3QHvMtCAHBjvT?usp=sharing)
 
 ---
 
